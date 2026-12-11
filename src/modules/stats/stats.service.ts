@@ -243,7 +243,7 @@ export class StatsService {
         .select('m.type', 'type')
         .addSelect('COUNT(*)', 'count')
         .where('m.createdAt >= :since', { since })
-        .andWhere("(m.body IS NOT NULL AND m.body != '') OR m.metadata IS NOT NULL")
+        .andWhere("((m.body IS NOT NULL AND m.body != '') OR m.metadata IS NOT NULL)")
         .groupBy('m.type'),
       allowedSessions,
     ).getRawMany<{ type: string; count: string }>();
